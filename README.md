@@ -11,7 +11,7 @@ A Windows x64 Mythic C2 agent written in C.
 Corn is a lightweight implant for the [Mythic C2 framework](https://github.com/its-a-feature/Mythic). It communicates with the Mythic TeamServer over HTTP POST method using a custom binary protocol.
 
 
-## install
+## Install
 
 ```
 ./mythic-cli install github https://github.com/H0td0gd0g/Corn

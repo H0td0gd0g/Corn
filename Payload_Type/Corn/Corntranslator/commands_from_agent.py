@@ -22,17 +22,44 @@ def checkin(uuid, data) -> dict:
 def get_tasking(uuid, data) -> dict:
     
     taskCount = data[1]
+    data = data[2:]
     
-    fixedHeader = 38
-    valuelen = 0
+    fixedHeaderNext = 38
+    
+    
+    datajson = {
+                "action" : "get_tasking",
+                "tasking_size" : taskCount
+    }
+    
+    responses = []
     
     for i in range(taskCount):
-        taskUUID = data[fixedHeader + valuelen + 1 : fixedHeader + valuelen + 1 + 36]
-    # todo ここの処理まだかけてない
-    datajson = {
-        "action" : "get_tasking",
-        "tasking_size" : taskCount
-    }
+        taskUUID = data[0:36]
+        match data[36]:
+            case 0x01:
+                boolResult = "success"
+            case 0x00:
+                boolResult = "error"
+            case _:
+                boolResult = "error" 
+        size = data[37]
+        
+        endOfSize = fixedHeaderNext + size
+        value = data[fixedHeaderNext:endOfSize]
+        
+        data = data[endOfSize:]
+        
+        responses.append(
+            {
+            "task_id"    : taskUUID,
+            "user_output": value,
+            "completed"  : True,
+            "status"     : boolResult
+            }
+        )
+        
+    datajson["responses"] = responses
     
     return datajson
 
