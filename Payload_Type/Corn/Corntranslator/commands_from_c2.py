@@ -5,7 +5,7 @@ from Corntranslator.config import *
 def dispatchCmd(cmd: str) -> bytes:
     cmd_magic = b""
     match cmd:
-        case "execute_shell":
+        case "shell":
             cmd_magic = b"\x54"
     return cmd_magic
 

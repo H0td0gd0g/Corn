@@ -14,10 +14,6 @@ BOOL addUUID(PPackage package, PCHAR uuid){
 }
 
 
-BOOL addChar(){
-
-}
-
 // UINT32
 BOOL addUINT32ToBuffer(PUCHAR TargetAddr, UINT32 value) {
     if (TargetAddr == NULL) return FALSE;

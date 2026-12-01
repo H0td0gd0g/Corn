@@ -8,6 +8,7 @@ PCmdResult executeCommand(
 }
 
 VOID freeCmdResult(PCmdResult result){
+    if (result == NULL) return;
     LocalFree(result->output);
     LocalFree(result);
 }

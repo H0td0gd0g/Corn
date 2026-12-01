@@ -24,16 +24,16 @@ def get_tasking(uuid, data) -> dict:
     taskCount = data[1]
     data = data[2:]
     
-    fixedHeaderNext = 38
-    
-    
+    fixedHeaderNext = 41  # 36 (UUID) + 1 (success) + 4 (uint32 size)
+
+
     datajson = {
                 "action" : "get_tasking",
                 "tasking_size" : taskCount
     }
-    
+
     responses = []
-    
+
     for i in range(taskCount):
         taskUUID = data[0:36]
         match data[36]:
@@ -42,18 +42,18 @@ def get_tasking(uuid, data) -> dict:
             case 0x00:
                 boolResult = "error"
             case _:
-                boolResult = "error" 
-        size = data[37]
-        
+                boolResult = "error"
+        size = int.from_bytes(data[37:41], 'little')  # uint32 LE
+
         endOfSize = fixedHeaderNext + size
         value = data[fixedHeaderNext:endOfSize]
-        
+
         data = data[endOfSize:]
-        
+
         responses.append(
             {
-            "task_id"    : taskUUID,
-            "user_output": value,
+            "task_id"    : taskUUID.decode("utf-8"),
+            "user_output": value.decode("utf-8", errors="replace"),
             "completed"  : True,
             "status"     : boolResult
             }
